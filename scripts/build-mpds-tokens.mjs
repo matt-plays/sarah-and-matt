@@ -237,8 +237,13 @@ console.log('\nBuilding MPDS icons…');
 const iconsDir = resolve(DIST, 'icons', 'react');
 const iconBarrelExports = [];
 
+// Pinned to the mpds commit in package-lock.json. mpds `main` no longer ships
+// icon artwork (it moved to Central Icons in Nov 2026), so fetching from `main`
+// 404s and leaves `@mattplays/mpds/icons` unresolvable on an uncached install.
+const ICONS_REF = '8eea63df0688915ec5e8c2140dea97dbb41e606d';
+
 for (const iconName of ICONS) {
-  const url = `https://raw.githubusercontent.com/matt-plays/mpds/main/icons/svg/${iconName}.svg`;
+  const url = `https://raw.githubusercontent.com/matt-plays/mpds/${ICONS_REF}/icons/svg/${iconName}.svg`;
   try {
     const res = await fetch(url);
     if (!res.ok) { console.warn(`  ✗ ${iconName} (${res.status})`); continue; }

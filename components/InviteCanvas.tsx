@@ -9,7 +9,10 @@ import * as THREE from 'three'
 
 // ── Texture helpers ────────────────────────────────────────────────────────────
 
-/** Renders an SVG to a full-color sRGB CanvasTexture, letterboxed with the card pink. */
+/** Renders an SVG to a full-color sRGB CanvasTexture, letterboxed with the card pink.
+ *  The SVG root must carry explicit width/height attributes, not just a viewBox:
+ *  without them Firefox has no intrinsic size for the image and drawImage() squeezes
+ *  the artwork into a narrow strip of the card. */
 function loadSVGColor(src: string, w: number, h: number): Promise<THREE.Texture> {
   return new Promise((resolve, reject) => {
     const img = new Image()
